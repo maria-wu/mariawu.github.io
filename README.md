@@ -1,4 +1,4 @@
-# mariawu.github.io
+# maria-wu.github.io
 
 Source for Maria Wu's personal website — a Jekyll site built on the
 [Minimal Light](https://github.com/yaoyao-liu/minimal-light) theme and deployed by GitHub Pages.
@@ -61,10 +61,12 @@ Then open <http://localhost:4000>. The generated static site lands in `_site/`
 Pushing to `main` is the deploy. GitHub Pages rebuilds the site automatically;
 it takes a minute or two. No build step to run by hand.
 
-The site is served from <https://maria-wu.github.io/mariawu.github.io/>. To serve it
-at <https://maria-wu.github.io/> instead, the repository has to be renamed to
-`maria-wu.github.io` (matching the GitHub username exactly). To use a custom domain,
-add a `CNAME` file containing just the domain name.
+The site is served from <https://maria-wu.github.io/>. This works because the
+repository name matches the GitHub username exactly — renaming the repo would
+change the URL.
+
+To use a custom domain instead, add a `CNAME` file containing just the domain
+name, and point the domain's DNS at GitHub Pages.
 
 ## Credits
 
