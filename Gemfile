@@ -1,5 +1,7 @@
 source "https://rubygems.org"
 
-gem "jekyll", "~> 3.8.5"
+# Matches the Jekyll version GitHub Pages builds with, so local previews
+# reflect what actually gets deployed.
+gem "github-pages", group: :jekyll_plugins
 
 gem "webrick", "~> 1.8"
