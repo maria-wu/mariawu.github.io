@@ -1,0 +1,166 @@
+---
+---
+
+.tass-latest-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.8rem;
+  margin: 1.25rem 0;
+  padding: 1rem 1.15rem;
+  border: 1px solid rgba(127, 127, 127, 0.32);
+  border-radius: 12px;
+  background: rgba(127, 127, 127, 0.08);
+}
+
+.tass-latest-label {
+  flex-basis: 100%;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+#tass-latest-weight {
+  font-size: clamp(1.7rem, 5vw, 2.5rem);
+  line-height: 1.1;
+}
+
+#tass-latest-date {
+  opacity: 0.72;
+}
+
+.tass-threshold-message {
+  padding: 0.75rem 1rem;
+  border-radius: 9px;
+  background: rgba(242, 184, 75, 0.2);
+  font-weight: 700;
+  text-align: center;
+}
+
+.tass-chart {
+  width: 100%;
+  min-height: 280px;
+  margin: 1.4rem 0 2rem;
+  overflow-x: auto;
+}
+
+.tass-chart-svg {
+  display: block;
+  width: 100%;
+  min-width: 520px;
+  height: auto;
+  overflow: visible;
+}
+
+.tass-chart-grid {
+  stroke: currentColor;
+  stroke-width: 1;
+  opacity: 0.13;
+}
+
+.tass-chart-axis-label,
+.tass-chart-date {
+  fill: currentColor;
+  font-size: 12px;
+  opacity: 0.72;
+}
+
+.tass-chart-line {
+  fill: none;
+  stroke: #3f8d86;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 4;
+}
+
+.tass-chart-point circle {
+  fill: #f2b84b;
+  stroke: #ffffff;
+  stroke-width: 3;
+}
+
+.tass-chart-point circle:focus {
+  outline: none;
+  stroke: #3f8d86;
+  stroke-width: 5;
+}
+
+.tass-chart-value {
+  fill: currentColor;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.tass-history {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tass-history th,
+.tass-history td {
+  padding: 0.6rem 0.7rem;
+  border-bottom: 1px solid rgba(127, 127, 127, 0.28);
+  text-align: left;
+}
+
+.tass-history th:last-child,
+.tass-history td:last-child {
+  text-align: right;
+}
+
+.tass-confetti-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.tass-confetti-piece {
+  --left: 50vw;
+  --delay: 0s;
+  --duration: 3s;
+  --drift: 0px;
+  position: absolute;
+  top: -20px;
+  left: var(--left);
+  width: 9px;
+  height: 15px;
+  border-radius: 2px;
+  animation: tass-confetti-fall var(--duration) var(--delay) ease-in forwards;
+}
+
+@keyframes tass-confetti-fall {
+  from {
+    transform: translate3d(0, -5vh, 0) rotate(0deg);
+    opacity: 1;
+  }
+  to {
+    transform: translate3d(var(--drift), 110vh, 0) rotate(760deg);
+    opacity: 0.85;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .tass-chart-line {
+    stroke: #72c9bd;
+  }
+
+  .tass-chart-point circle {
+    stroke: #222222;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tass-confetti-piece {
+    animation: none;
+    display: none;
+  }
+}
+
+@media print {
+  .tass-confetti-layer {
+    display: none;
+  }
+}
