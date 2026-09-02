@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="{{ site.lang | default: "en-US" }}">
   <head>
-    <title>{{ site.title }} | {{site.affiliation}}</title>
+    <title>{% if page.tass_tracker and page.title %}{{ page.title }} | {{ site.title }}{% else %}{{ site.title }} | {{ site.affiliation }}{% endif %}</title>
 
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -10,8 +10,9 @@
     {% if site.keywords %}
     <meta name="keywords" content="{{ site.keywords }}">
     {% endif %}
-    {% if site.canonical %}
-    <link rel="canonical" href="{{ site.canonical }}"/>
+    {% assign canonical_url = page.canonical | default: site.canonical %}
+    {% if canonical_url %}
+    <link rel="canonical" href="{{ canonical_url }}"/>
     {% endif %}
 
     <link rel="icon" media="(prefers-color-scheme:dark)" href="{{ site.favicon_dark }}" type="image/png" />
@@ -32,6 +33,9 @@
     {% else %}
     <link rel="stylesheet" href="./assets/css/style-no-dark-mode.css">
     <link rel="stylesheet" href="./assets/css/publications-no-dark-mode.css">
+    {% endif %}
+    {% if page.tass_tracker %}
+    <link rel="stylesheet" href="{{ '/assets/css/tass-weight.css' | relative_url }}">
     {% endif %}
 
   </head>
@@ -115,6 +119,12 @@
       </footer>
     </div>
     <script src="{{ "/assets/js/scale.fix.js" | relative_url }}"></script>
+    {% if page.tass_tracker %}
+    <script src="{{ '/assets/js/tass-weight.js' | relative_url }}"></script>
+    <script>
+      TassWeightTracker.init();
+    </script>
+    {% endif %}
     {% if site.google_analytics %}
     <script>
       (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){

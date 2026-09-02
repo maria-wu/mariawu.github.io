@@ -45,3 +45,4 @@ exclude:
   - minimal-light.gemspec
   - html_source_file/
   - documents/
+  - test/
